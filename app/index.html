@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badminton Expert Chatbot</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>Badminton Expert Chatbot</h1>
+            <p>Ask about grip types, footwork, rules, shots, or training tips</p>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="message bot-message">
+                Hi! I'm your Badminton Expert Chatbot. Ask me anything about badminton rules, grips, smashes, clears, or court footwork!
+            </div>
+        </div>
+
+        <div class="quick-prompts">
+            <button type="button" class="prompt-chip" data-question="How do I hold a forehand grip?">Forehand grip</button>
+            <button type="button" class="prompt-chip" data-question="What is the scoring rule?">21-point scoring</button>
+            <button type="button" class="prompt-chip" data-question="How do I hit a stronger smash?">Smash tips</button>
+        </div>
+
+        <form id="chatForm" class="chat-input-area">
+            <input id="userInput"
+                   type="text"
+                   placeholder="Type your badminton question..."
+                   autocomplete="off"
+                   required />
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
