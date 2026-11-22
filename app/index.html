@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Badminton Expert Chatbot</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f2f5f3;
+            color: #1e2923;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 720px;
+            height: 82vh;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #dce5df;
+        }
+
+        .chat-header {
+            background-color: #166534;
+            color: #ffffff;
+            padding: 16px 20px;
+        }
+
+            .chat-header h1 {
+                font-size: 1.2rem;
+                margin-bottom: 4px;
+            }
+
+            .chat-header p {
+                font-size: 0.85rem;
+                opacity: 0.9;
+            }
+
+        .chat-messages {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #f8faf9;
+        }
+
+        .message {
+            max-width: 78%;
+            padding: 11px 15px;
+            border-radius: 12px;
+            line-height: 1.45;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: #e6f4ea;
+            color: #14532d;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: #166534;
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            border-top: 1px solid #e2e8e4;
+            background-color: #ffffff;
+        }
+
+            .chat-input-area input {
+                flex: 1;
+                padding: 11px 14px;
+                border: 1px solid #cbd5cf;
+                border-radius: 8px;
+                font-size: 0.95rem;
+                outline: none;
+            }
+
+                .chat-input-area input:focus {
+                    border-color: #166534;
+                }
+
+            .chat-input-area button {
+                background-color: #166534;
+                color: #ffffff;
+                border: none;
+                padding: 0 20px;
+                border-radius: 8px;
+                font-size: 0.95rem;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+                .chat-input-area button:hover {
+                    background-color: #14532d;
+                }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>Badminton Expert Chatbot</h1>
+            <p>Ask about grip types, footwork, rules, shots, or training tips</p>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="message bot-message">
+                Hi! I'm your Badminton Expert Chatbot. Ask me anything about badminton rules, grips, smashes, clears, or court footwork!
+            </div>
+        </div>
+
+        <form id="chatForm" class="chat-input-area">
+            <input id="userInput"
+                   type="text"
+                   placeholder="Type your badminton question..."
+                   autocomplete="off"
+                   required />
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        const chatForm = document.getElementById("chatForm");
+        const userInput = document.getElementById("userInput");
+        const chatMessages = document.getElementById("chatMessages");
+
+        function appendMessage(text, sender) {
+        const msgDiv = document.createElement("div");
+        msgDiv.classList.add("message", sender === "user" ? "user-message" : "bot-message");
+        msgDiv.textContent = text;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getPlaceholderReply(question) {
+        const q = question.toLowerCase();
+        if (q.includes("grip")) {
+        return "For a forehand grip, shake hands with the racket handle so the 'V' between your thumb and index finger sits along the bevel.";
+        }
+        if (q.includes("smash")) {
+        return "A strong smash uses body rotation, a high contact point in front of you, and a snappy wrist/forearm pronation downward.";
+        }
+        if (q.includes("score") || q.includes("rule") || q.includes("point")) {
+        return "Standard badminton matches are best of three games to 21 points using rally scoring, with a 2-point lead needed at 20-all (capped at 30).";
+        }
+        return "Got it! Once the backend API is connected, I'll answer '" + question + "' using our badminton knowledge base.";
+        }
+
+        chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        appendMessage(text, "user");
+        userInput.value = "";
+
+        setTimeout(() => {
+        appendMessage(getPlaceholderReply(text), "bot");
+        }, 300);
+        });
+    </script>
+</body>
+</html>
