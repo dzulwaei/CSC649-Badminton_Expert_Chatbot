@@ -23,7 +23,7 @@ if __name__ == "__main__":
     csv_path = Path(__file__).resolve().parent.parent / "data" / "badminton_dataset.csv"
     df = load_dataset(csv_path)
     vectorizer, matrix = build_index(df)
-
+"""
     tests = [
         "How to play badminton with a partner?",
         "What are the rules of badminton?",
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     for question in tests:
         print("\nUser:", question)
         for q, a, score in find_matches(question, df, vectorizer, matrix, top_k=2):
-            print(f"  {score:.2f} | {q} -> {a}")
-
+            print(f"  {score:.2f} | {a}")
+"""
 
         

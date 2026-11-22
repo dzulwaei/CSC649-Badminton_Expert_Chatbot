@@ -12,8 +12,8 @@ def build_prompt(user_question, matches):
     return (
         f"{SYSTEM_PROMPT}\n\n"
         f"Context:\n{context}\n\n"
-        f"User question: {user_question}"
-    )
+        f"User question: {user_question}")
+
 
 if __name__ == "__main__":
     fake_matches = [("How to play badminton with a partner?", "You can start by learning the basic strokes.", 0.8)]
