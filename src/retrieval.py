@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "sample_dataset.csv"
+DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "badminton_dataset.csv"
 
 def load_dataset(path=DEFAULT_PATH):
     return pd.read_csv(path)
@@ -20,14 +20,14 @@ def find_matches(user_question, df, vectorizer, matrix, top_k=3):
     return [(df.iloc[i]["Question"], df.iloc[i]["Answer"], scores[i]) for i in best]
 
 if __name__ == "__main__":
-    csv_path = Path(__file__).resolve().parent.parent / "data" / "sample_dataset.csv"
+    csv_path = Path(__file__).resolve().parent.parent / "data" / "badminton_dataset.csv"
     df = load_dataset(csv_path)
     vectorizer, matrix = build_index(df)
 
     tests = [
-        "when does the library open",
-        "how much is printing",
-        "who won the world cup",
+        "How to play badminton with a partner?",
+        "What are the rules of badminton?",
+        "What is the history of badminton?",
     ]
 
     for question in tests:

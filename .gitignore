@@ -1,4 +1,4 @@
 .env
 venv/
 __pycache__/
-data/sample_dataset.csv
+badminton_dataset.csv
