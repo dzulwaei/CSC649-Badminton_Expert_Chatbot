@@ -1,0 +1,66 @@
+const chatForm = document.getElementById("chatForm");
+const userInput = document.getElementById("userInput");
+const chatMessages = document.getElementById("chatMessages");
+const promptChips = document.querySelectorAll(".prompt-chip");
+
+// Backend API endpoint (confirm the exact URL/port with your Backend Developer)
+const API_URL = "http://127.0.0.1:5000/chat";
+
+function appendMessage(text, sender) {
+    const msgDiv = document.createElement("div");
+    msgDiv.classList.add("message", sender === "user" ? "user-message" : "bot-message");
+    msgDiv.textContent = text;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return msgDiv;
+}
+
+async function sendQuestion(text) {
+    // 1. Show the user's message
+    appendMessage(text, "user");
+
+    // 2. Show a temporary "Thinking..." bubble while waiting for the LLM
+    const loadingBubble = appendMessage("Thinking...", "bot");
+
+    try {
+        // 3. Send the question to the Python backend
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: text })
+        });
+
+        if (!response.ok) {
+            throw new Error(`Server error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        // 4. Replace "Thinking..." with the actual bot reply
+        loadingBubble.textContent = data.reply || data.answer || "No response received from server.";
+    } catch (error) {
+        console.error("Chat API error:", error);
+        loadingBubble.textContent = "Sorry, I couldn't reach the backend server. Please make sure the server is running.";
+    }
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Handle quick-prompt buttons
+promptChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+        sendQuestion(chip.dataset.question);
+    });
+});
+
+// Handle form submission
+chatForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const text = userInput.value.trim();
+    if (!text) return;
+
+    userInput.value = "";
+    sendQuestion(text);
+});
