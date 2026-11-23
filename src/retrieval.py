@@ -18,12 +18,12 @@ def find_matches(user_question, df, vectorizer, matrix, top_k=3):
     scores = cosine_similarity(query_vec, matrix)[0]
     best = scores.argsort()[::-1][:top_k]
     return [(df.iloc[i]["Question"], df.iloc[i]["Answer"], scores[i]) for i in best]
-
+"""
 if __name__ == "__main__":
     csv_path = Path(__file__).resolve().parent.parent / "data" / "badminton_dataset.csv"
     df = load_dataset(csv_path)
     vectorizer, matrix = build_index(df)
-"""
+
     tests = [
         "How to play badminton with a partner?",
         "What are the rules of badminton?",
