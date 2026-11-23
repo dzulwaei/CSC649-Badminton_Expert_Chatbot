@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "badminton_dataset.csv"
+DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "badminton_rule_dataset.csv"
 
 def load_dataset(path=DEFAULT_PATH):
     return pd.read_csv(path)

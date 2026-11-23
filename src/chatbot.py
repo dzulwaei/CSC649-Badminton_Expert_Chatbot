@@ -11,7 +11,7 @@ load_dotenv()  # Load environment variables from .env file
 MODEL = os.getenv("MODEL_NAME")
 THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.1))
 
-DATASET_PATH = Path(__file__).resolve().parent.parent / "data" / "badminton_dataset.csv"
+DATASET_PATH = Path(__file__).resolve().parent.parent / "data" / "badminton_rule_dataset.csv"
 
 if not DATASET_PATH.exists():
     raise FileNotFoundError(f"Dataset file not found at {DATASET_PATH}. Please ensure the dataset is present.")
@@ -41,7 +41,7 @@ def answer_question(user_question):
         print(f"Error during API call: {e}")
         return "Sorry, I encountered an error while trying to answer your question."
 
-
+"""
 if __name__ == "__main__":
     print("Welcome to the Badminton Expert Chatbot! Type 'exit' to quit.")
     while True:
@@ -50,3 +50,4 @@ if __name__ == "__main__":
             print("Thank you for using the Badminton Expert Chatbot. Goodbye!")
             break
         print(f"Bot: {answer_question(user_input)}")
+"""
