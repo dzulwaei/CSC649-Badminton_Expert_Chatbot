@@ -1,6 +1,6 @@
 # 🏸 Badminton Expert Chatbot
 
-A clean, responsive web-based chatbot interface designed to answer questions about badminton rules, gameplay, techniques, and equipment.
+A clean, responsive web-based chatbot interface designed to answer questions about badminton rules, gameplay, techniques and equipment.
 
 ## 📸 Preview
 
