@@ -1,6 +1,5 @@
 ### System Architecture
-
-<img width="1560" height="411" alt="FIGMA CSC649@2x" src="https://github.com/user-attachments/assets/55ff63ed-33d1-44f8-9f95-6687f7c2f791">
+<img width="1869" height="409" alt="FIGMA CSC649@2x (1)" src="https://github.com/user-attachments/assets/dc19dd71-006b-4bca-9f98-b407aa6746b6" />
 
 This project follows a **three-tier Retrieval-Augmented Generation (RAG) architecture** that separates the user interface, server-side knowledge retrieval, and AI inference:
 
