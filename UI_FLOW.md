@@ -63,9 +63,9 @@ sequenceDiagram
 
 ### 4. Key User Interactions
 
-1. **Initial Load:** Displays the welcome message bubble and three quick-prompt suggestion chips (`Forehand grip`, `21-point scoring`, `Smash tips`)[cite: 4, 7].
-2. **Quick-Prompt Selection:** Clicking any suggestion chip populates or sends the pre-written badminton question immediately[cite: 4, 7].
-3. **Custom Question Submission:** Typing a query into the input bar and pressing **Enter** or clicking **Send** appends a right-aligned user bubble and sends a `POST /chat` request to the Flask server[cite: 4, 9, 13].
-4. **AI Response Rendering:** Once Flask processes the prompt with the Gemini API (`gemini-2.5-flash-lite`), the response renders inside a left-aligned bot message bubble and auto-scrolls the chat window to the latest message[cite: 4, 9, 13].
+1. **Initial Load:** Displays the welcome message bubble and three quick-prompt suggestion chips (`Forehand grip`, `21-point scoring`, `Smash tips`)
+2. **Quick-Prompt Selection:** Clicking any suggestion chip populates or sends the pre-written badminton question immediately.
+3. **Custom Question Submission:** Typing a query into the input bar and pressing **Enter** or clicking **Send** appends a right-aligned user bubble and sends a `POST /chat` request to the Flask server.
+4. **AI Response Rendering:** Once Flask processes the prompt with the Gemini API (`gemini-3.5-flash-lite`), the response renders inside a left-aligned bot message bubble and auto-scrolls the chat window to the latest message.
     UI-->>User: Displays formatted answer
 ```
