@@ -6,6 +6,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 # Import the local retrieval and prompt-building helpers.
 from retrieval import load_dataset, build_index, find_matches
@@ -71,6 +72,7 @@ def answer_question(user_question):
         response = client.models.generate_content(
             model=MODEL,
             contents=prompt,
+            config=types.GenerateContentConfig(temperature=0.2),
         )
         return response.text.strip()
     except Exception as e:
