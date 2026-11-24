@@ -1,10 +1,9 @@
+const API_URL = "http://127.0.0.1:5000/chat";
+
+const chatMessages = document.getElementById("chatMessages");
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
-const chatMessages = document.getElementById("chatMessages");
 const promptChips = document.querySelectorAll(".prompt-chip");
-
-// Backend API endpoint (confirm the exact URL/port with your Backend Developer)
-const API_URL = "http://127.0.0.1:5000/chat";
 
 function appendMessage(text, sender) {
     const msgDiv = document.createElement("div");
@@ -21,6 +20,12 @@ async function sendQuestion(text) {
 
     // 2. Show a temporary "Thinking..." bubble while waiting for the LLM
     const loadingBubble = appendMessage("Thinking...", "bot");
+
+    if (!API_URL) {
+        loadingBubble.textContent = "Backend URL is not configured yet.";
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return;
+    }
 
     try {
         // 3. Send the question to the Python backend
