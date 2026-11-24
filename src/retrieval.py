@@ -1,0 +1,80 @@
+# Imports
+# Path provides cross-platform file paths, pandas loads the CSV, and scikit-learn
+# converts questions into TF-IDF vectors and compares their similarity.
+from pathlib import Path
+
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+
+# Dataset configuration
+# Resolve the data file relative to this source file so the path works
+# regardless of the directory from which the application is started.
+DEFAULT_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "data"
+    / "badminton_rule_dataset.csv"
+)
+
+
+def load_dataset(path=DEFAULT_PATH):
+    """Load the badminton question-and-answer dataset from a CSV file."""
+    # pandas reads the CSV into a table (DataFrame) with Question and Answer columns.
+    return pd.read_csv(path)
+
+
+def build_index(df):
+    """Create a searchable TF-IDF index from the dataset questions."""
+    # Remove common English stop words, and fit the vocabulary on every question.
+    vectorizer = TfidfVectorizer(stop_words="english")
+    matrix = vectorizer.fit_transform(df["Question"])
+    return vectorizer, matrix
+
+
+def find_matches(user_question, df, vectorizer, matrix, top_k=3):
+    """Find the dataset entries whose questions are most similar to the user."""
+    # Convert the user's question using the same vocabulary used to build the index.
+    query_vec = vectorizer.transform([user_question])
+
+    # Calculate a cosine-similarity score between the query and every dataset question.
+    scores = cosine_similarity(query_vec, matrix)[0]
+
+    # Sort descending and keep only the requested number of highest-scoring entries.
+    best = scores.argsort()[::-1][:top_k]
+
+    # Return each match as (question, answer, score) for use by the chatbot.
+    return [
+        (df.iloc[i]["Question"], df.iloc[i]["Answer"], scores[i])
+        for i in best
+    ]
+
+
+# Optional manual test block
+# This code is intentionally disabled as a triple-quoted string. It can be
+# uncommented while developing to test retrieval independently of the chatbot.
+"""
+if __name__ == "__main__":
+    csv_path = (
+        Path(__file__).resolve().parent.parent
+        / "data"
+        / "badminton_dataset.csv"
+    )
+    df = load_dataset(csv_path)
+    vectorizer, matrix = build_index(df)
+
+    tests = [
+        "How to play badminton with a partner?",
+        "What are the rules of badminton?",
+        "What is the history of badminton?",
+    ]
+
+    for question in tests:
+        print("\nUser:", question)
+        for q, a, score in find_matches(
+            question, df, vectorizer, matrix, top_k=2
+        ):
+            print(f"  {score:.2f} | {a}")
+"""
+
+        
