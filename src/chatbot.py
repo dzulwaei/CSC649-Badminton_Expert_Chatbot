@@ -6,6 +6,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 # Import the local retrieval and prompt-building helpers.
 from retrieval import load_dataset, build_index, find_matches
@@ -14,7 +15,7 @@ from prompt import build_prompt, FALLBACK_REPLY
 
 # Environment and configuration
 # Load values such as GEMINI_API_KEY and similarity settings from a .env file.
-load_dotenv()
+load_dotenv(override=True)  # Override any existing environment variables for testing
 
 # Select the Gemini model and minimum similarity score from environment variables.
 MODEL = os.getenv("MODEL_NAME")
@@ -38,7 +39,7 @@ if not DATASET_PATH.exists():
 
 # Load the CSV once and pre-build its search index for fast repeated queries.
 df = load_dataset(DATASET_PATH)
-vectorizer, matrix = build_index(df)
+model, matrix = build_index(df)
 
 
 def get_client():
@@ -59,11 +60,9 @@ client = get_client()
 def answer_question(user_question):
     """Return a grounded answer for a user's badminton question."""
     # Retrieve the dataset entries most similar to the user's question.
-    matches = find_matches(user_question, df, vectorizer, matrix)
-
-    # Use the fallback when no entry exists or the strongest match is too weak.
-    if not matches or matches[0][2] < THRESHOLD:
-        return FALLBACK_REPLY
+    matches = find_matches(user_question, df, model, matrix, min_similarity=THRESHOLD)
+    if not matches:
+        return FALLBACK_REPLY  # No matches found; return the standard fallback message.
 
     try:
         # Combine the system rules, retrieved context, and question into a prompt.
@@ -73,6 +72,7 @@ def answer_question(user_question):
         response = client.models.generate_content(
             model=MODEL,
             contents=prompt,
+            config=types.GenerateContentConfig(temperature=0.2),
         )
         return response.text.strip()
     except Exception as e:
@@ -94,3 +94,4 @@ if __name__ == "__main__":
             break
         print(f"Bot: {answer_question(user_input)}")
 """
+

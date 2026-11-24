@@ -6,9 +6,18 @@ DOMAIN = "badminton"
 # System instructions tell the model how to behave and where to find facts.
 SYSTEM_PROMPT = f"""You are a helpful assistant for {DOMAIN}.
 Answer ONLY using the context provided below.
-If the context does not contain the answer, reply exactly:
-"Sorry, I don't have information on that."
-Keep answers short and clear."""
+
+Rules:
+1. The context may use different wording than the question.
+   If any context entry is relevant, use it to answer, even if the wording
+   is not identical.
+   Example: a question about "court size" can be answered using the
+   singles and doubles court entries.
+2. If the question is only partly covered, answer the part you can.
+3. Only if NONE of the context is relevant, reply exactly:
+   "Sorry, I don't have information on that."
+4. Do not add facts that are not in the context.
+5. Keep answers short and clear."""
 
 # This shared fallback is used directly by the chatbot for low-confidence matches.
 FALLBACK_REPLY = "Sorry, I don't have information on that."

@@ -4,7 +4,7 @@
 from pathlib import Path
 
 import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
@@ -17,6 +17,8 @@ DEFAULT_PATH = (
     / "badminton_rule_dataset.csv"
 )
 
+MODEL_NAME = "all-MiniLM-L6-v2"  # Pre-trained model for sentence embeddings
+model = SentenceTransformer(MODEL_NAME)
 
 def load_dataset(path=DEFAULT_PATH):
     """Load the badminton question-and-answer dataset from a CSV file."""
@@ -25,17 +27,16 @@ def load_dataset(path=DEFAULT_PATH):
 
 
 def build_index(df):
-    """Create a searchable TF-IDF index from the dataset questions."""
-    # Remove common English stop words, and fit the vocabulary on every question.
-    vectorizer = TfidfVectorizer(stop_words="english")
-    matrix = vectorizer.fit_transform(df["Question"])
-    return vectorizer, matrix
+    """Convert all questions in the dataset into a matrix of vector embeddings."""
+    # Use the pre-trained model to encode each question into a vector.
+    matrix = model.encode(df["Question"].tolist())
+    return model, matrix
 
 
-def find_matches(user_question, df, vectorizer, matrix, top_k=3):
+def find_matches(user_question, df, model, matrix, top_k=3, min_similarity=0.3):
     """Find the dataset entries whose questions are most similar to the user."""
     # Convert the user's question using the same vocabulary used to build the index.
-    query_vec = vectorizer.transform([user_question])
+    query_vec = model.encode([user_question])
 
     # Calculate a cosine-similarity score between the query and every dataset question.
     scores = cosine_similarity(query_vec, matrix)[0]
@@ -47,6 +48,7 @@ def find_matches(user_question, df, vectorizer, matrix, top_k=3):
     return [
         (df.iloc[i]["Question"], df.iloc[i]["Answer"], scores[i])
         for i in best
+        if scores[i] >= min_similarity  # Filter out any matches with similarity below the threshold
     ]
 
 
