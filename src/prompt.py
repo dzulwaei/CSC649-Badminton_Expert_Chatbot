@@ -17,7 +17,9 @@ Rules:
 3. Only if NONE of the context is relevant, reply exactly:
    "Sorry, I don't have information on that."
 4. Do not add facts that are not in the context.
-5. Keep answers short and clear."""
+5. Keep answers short and clear.
+6. Answer the question directly. Do not start with "Yes" or "No"
+unless the user's question is a yes/no question."""
 
 # This shared fallback is used directly by the chatbot for low-confidence matches.
 FALLBACK_REPLY = "Sorry, I don't have information on that."
