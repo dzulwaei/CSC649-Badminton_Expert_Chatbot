@@ -1,40 +1,63 @@
+<!-- Declares the document as HTML5 -->
 <!DOCTYPE html>
+<!-- Root element with English as the document language -->
 <html lang="en">
+<!-- Document metadata and external stylesheet links -->
 <head>
+    <!-- Sets character encoding to UTF-8 -->
     <meta charset="UTF-8" />
+    <!-- Configures responsive viewport scaling for mobile and desktop -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Browser tab title -->
     <title>Badminton Expert Chatbot</title>
+    <!-- Links external CSS stylesheet -->
     <link rel="stylesheet" href="style.css" />
 </head>
+<!-- Visible page content -->
 <body>
+    <!-- Main wrapper container for the chatbot interface -->
     <div class="chat-container">
+        <!-- Header section displaying chatbot title and topics -->
         <div class="chat-header">
+            <!-- Main heading -->
             <h1>Badminton Expert Chatbot</h1>
+            <!-- Subtitle describing supported topics -->
             <p>Ask about grip types, footwork, rules, shots, or training tips</p>
         </div>
 
+        <!-- Container where chat messages are displayed -->
         <div id="chatMessages" class="chat-messages">
+            <!-- Initial greeting message from the chatbot -->
             <div class="message bot-message">
                 Hi! I'm your Badminton Expert Chatbot. Ask me anything about badminton rules, grips, smashes, clears, or court footwork!
             </div>
         </div>
 
+        <!-- Container for quick-select preset question buttons -->
         <div class="quick-prompts">
+            <!-- Quick prompt button for forehand grip -->
             <button type="button" class="prompt-chip" data-question="How do I hold a forehand grip?">Forehand grip</button>
+            <!-- Quick prompt button for 21-point scoring rule -->
             <button type="button" class="prompt-chip" data-question="What is the scoring rule?">21-point scoring</button>
+            <!-- Quick prompt button for smash tips -->
             <button type="button" class="prompt-chip" data-question="How do I hit a stronger smash?">Smash tips</button>
         </div>
 
+        <!-- Form for typing and submitting user questions -->
         <form id="chatForm" class="chat-input-area">
+            <!-- Text input field for user's message -->
             <input id="userInput"
                    type="text"
                    placeholder="Type your badminton question..."
                    autocomplete="off"
                    required />
+            <!-- Submit button to send the question -->
             <button type="submit">Send</button>
         </form>
     </div>
 
+    <!-- Links external JavaScript file for chatbot logic -->
     <script src="script.js"></script>
 </body>
+<!-- Closes the HTML document -->
 </html>
