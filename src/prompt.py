@@ -74,20 +74,3 @@ def build_prompt(user_question, matches):
         f"User question: {user_question}"
     )
 
-
-# Optional manual test block
-# This code is disabled as a string and can be uncommented to preview a prompt.
-"""
-if __name__ == "__main__":
-    fake_matches = [
-        (
-            "How to play badminton with a partner?",
-            "You can start by learning the basic strokes.",
-            0.8,
-        )
-    ]
-    print(build_prompt(
-        "How to play badminton with a partner?",
-        fake_matches,
-    ))
-"""
