@@ -10,8 +10,7 @@ from google.genai import types
 
 # Import the local retrieval and prompt-building helpers.
 from retrieval import load_dataset, build_index, find_matches
-from prompt import build_prompt, FALLBACK_REPLY
-
+from prompt import build_prompt, check_small_talk, FALLBACK_REPLY
 
 # Environment and configuration
 # Load values such as GEMINI_API_KEY and similarity settings from a .env file.
@@ -19,7 +18,7 @@ load_dotenv(override=True)  # Override any existing environment variables for te
 
 # Select the Gemini model and minimum similarity score from environment variables.
 MODEL = os.getenv("MODEL_NAME")
-THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.1))
+THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.3))
 
 # Resolve the dataset location relative to this chatbot source file.
 DATASET_PATH = (
@@ -60,9 +59,19 @@ client = get_client()
 def answer_question(user_question):
     """Return a grounded answer for a user's badminton question."""
     # Retrieve the dataset entries most similar to the user's question.
+        # 1. Ignore empty input
+    if not user_question or not user_question.strip():
+        return "Please type a question."
+
+    # 2. Small talk 
+    quick = check_small_talk(user_question)
+    if quick:
+        return quick
+
+    # 3. retrieve, then ask the model
     matches = find_matches(user_question, df, model, matrix, min_similarity=THRESHOLD)
     if not matches:
-        return FALLBACK_REPLY  # No matches found; return the standard fallback message.
+        return FALLBACK_REPLY
 
     try:
         # Combine the system rules, retrieved context, and question into a prompt.
