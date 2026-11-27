@@ -1,5 +1,6 @@
+
 ### System Architecture
-<img width="1869" height="409" alt="FIGMA CSC649@2x (1)" src="https://github.com/user-attachments/assets/dc19dd71-006b-4bca-9f98-b407aa6746b6" />
+<img width="1856" height="576" alt="Gemini_Generated_Image_xrliccxrliccxrli" src="https://github.com/user-attachments/assets/aac88c0c-2aae-4c99-acd2-b5d27fe5ee1f" />
 
 This project follows a **three-tier Retrieval-Augmented Generation (RAG) architecture** featuring semantic search, CSV-first query routing, and domain-restricted AI fallback:
 
@@ -14,4 +15,4 @@ This project follows a **three-tier Retrieval-Augmented Generation (RAG) archite
    - **`Prompt Builder`:** Applies a mandatory system prompt with domain restrictions so the chatbot only answers badminton-related inquiries and rejects off-topic questions.
 
 3. **AI Engine (`Gemini API`)**
-   - **`Dynamic Model Switching`:** Uses a secured API key and switches models based on traffic and availability to return a `200 OK JSON Reply` back to the frontend.
+   - **`Dynamic Model Switching`:** Receives the restricted prompt from the backend and uses a secured API key to switch models based on traffic and availability to generate the AI response.
