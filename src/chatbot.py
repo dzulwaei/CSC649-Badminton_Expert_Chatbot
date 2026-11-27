@@ -18,6 +18,7 @@ load_dotenv(override=True)  # Override any existing environment variables for te
 
 # Select the Gemini model and minimum similarity score from environment variables.
 MODEL = os.getenv("MODEL_NAME")
+FALLBACK_MODEL = os.getenv("FALLBACK_MODEL_NAME")
 THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.3))
 
 # Resolve the dataset location relative to this chatbot source file.
@@ -51,6 +52,14 @@ def get_client():
         )
     return genai.Client(api_key=key)
 
+def ask_model(model_name, prompt):
+    """Send the prompt to one Gemini model and return its text."""
+    response = client.models.generate_content(
+        model=model_name,
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=0.2),
+    )
+    return response.text.strip()
 
 # Initialize the shared API client once when this module is imported.
 client = get_client()
@@ -78,12 +87,14 @@ def answer_question(user_question):
         prompt = build_prompt(user_question, matches)
 
         # Ask Gemini to generate a short answer using only the supplied context.
-        response = client.models.generate_content(
-            model=MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.2),
-        )
-        return response.text.strip()
+        for model_name in (MODEL, FALLBACK_MODEL):
+            if not model_name:          # skip if the name is missing in .env
+                continue
+        try:
+            return ask_model(model_name, prompt)
+        except Exception as e:
+            print(f"Model '{model_name}' failed: {e}")()
+            
     except Exception as e:
         # Report API or response-processing failures and return a safe user message.
         print(f"Error during API call: {e}")
