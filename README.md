@@ -62,10 +62,10 @@ Copy-Item .env.example .env
 Required settings:
 
 ```env
-GEMINI_API_KEY=your-gemini-api-key
-MODEL_NAME=your-primary-gemini-model
-FALLBACK_MODEL_NAME=your-fallback-gemini-model
-SIMILARITY_THRESHOLD=0.1
+GEMINI_API_KEY=AQ.Ab8RN6IUuY0aCa7qQzojb_peWHkdYtBXVHpKV-r6P_M59hYY6A
+MODEL_NAME=gemini-3.5-flash-lite
+FALLBACK_MODEL_NAME=gemini-2.5-flash
+SIMILARITY_THRESHOLD=0.3
 ```
 
 Do not commit `.env` or expose the API key in browser code.
