@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1, "type": "small_talk",
+    "question": "Hi",
+    "expected_answer": "Hello! Ask me anything about badminton."
+  },
+  {
+    "id": 2, "type": "qa",
+    "question": "How many points do I need to win a game?",
+    "expected_answer": "You need 21 points to win a game. If the score is 20-20, you must be 2 points ahead to win.",
+    "must_contain": ["21", ["2 points", "two points"]]
+  },
+  {
+    "id": 3, "type": "qa",
+    "question": "What is the maximum score in a badminton game?",
+    "expected_answer": "If the score reaches 29-29, the side that scores the 30th point wins the game.",
+    "must_contain": ["29", "30"]
+  },
+  {
+    "id": 4, "type": "qa",
+    "question": "What are the dimensions of a singles court?",
+    "expected_answer": "A singles court is 13.40 metres long and 5.18 metres wide.",
+    "must_contain": [["13.40", "13.4"], "5.18"]
+  },
+  {
+    "id": 5, "type": "qa",
+    "question": "How tall is the net?",
+    "expected_answer": "The net is 1.55 metres high at the posts and 1.524 metres in the middle.",
+    "must_contain": ["1.55"]
+  },
+  {
+    "id": 6, "type": "qa",
+    "question": "How long can players rest when the leading side reaches 11 points?",
+    "expected_answer": "Players can rest for up to 60 seconds.",
+    "must_contain": ["60"]
+  },
+  {
+    "id": 7, "type": "qa",
+    "question": "Who serves first at the start of a match?",
+    "expected_answer": "The players do a coin toss. The winner picks to serve or receive first, or which end to start from.",
+    "must_contain": ["toss"]
+  },
+  {
+    "id": 8, "type": "qa",
+    "question": "How high must the shuttle be when I serve?",
+    "expected_answer": "The whole shuttle must be lower than 1.15 metres from the floor when you hit it.",
+    "must_contain": ["1.15"]
+  },
+  {
+    "id": 9, "type": "off_topic",
+    "question": "What is the capital of France?",
+    "expected_answer": "Sorry, I don't have information on that."
+  },
+  {
+    "id": 10, "type": "not_in_dataset",
+    "question": "How do I hold the racket for a forehand grip?",
+    "expected_answer": "Sorry, I don't have information on that."
+  }
+]
