@@ -8,10 +8,10 @@ The **Badminton Expert Chatbot** is a domain-specific conversational assistant f
 
 | Name | GitHub Username | Role |
 |---|---|---|
-| Dzul Wa'ei | [dzulwaei](https://github.com/dzulwaei) | Project lead, repository maintenance, and backend integration |
+| Dzul Wa'ei | [dzulwaei](https://github.com/dzulwaei) | Project lead, repository maintenance, system architecture and documentation  |
 | Nabil Fauzan | [NF-0909](https://github.com/NF-0909) | RAG, retrieval, prompt, backend, and Gemini integration |
 | Auni Aqilah | [auniaaqilah](https://github.com/auniaaqilah) | Frontend development and UI integration |
-| Nurin Irdina | [nurinirdinaa](https://github.com/nurinirdinaa) | System architecture and documentation |
+| Nurin Irdina | [nurinirdinaa](https://github.com/nurinirdinaa) | Frontend development and UI integration |
 | Muhammad Amir Haikal | [Am1rHa1kal](https://github.com/Am1rHa1kal) | Dataset preparation and content updates |
 
 ## Features
