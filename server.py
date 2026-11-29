@@ -1,4 +1,3 @@
-### CHECKED
 import sys
 from flask import Flask, request, jsonify
 from pathlib import Path
