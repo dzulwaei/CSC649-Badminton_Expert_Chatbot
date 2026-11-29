@@ -126,9 +126,7 @@ The active dataset used by [src/chatbot.py](src/chatbot.py) is [data/badminton_r
 - The columns `Question` and `Answer`
 - Rules and basic guidance covering scoring, match and game structure, court dimensions, serving, breaks, nets, serves, faults, equipment, shots, and simple play instructions
 
-[data/badminton_rules_dataset_upd.csv](data/badminton_rules_dataset_upd.csv) contains 42 question-answer records and is a possible updated dataset, but it is not selected by the current runtime; the chatbot currently reads `badminton_rule_dataset.csv`.
-
-The dataset is manually curated and therefore may contain incomplete or paraphrased coverage. Answers are not automatically verified by an external rules authority.
+The dataset is manually curated with the help of GeminiAI and therefore may contain incomplete or paraphrased coverage. Answers are not automatically verified by an external rules authority.
 
 ## Model Details
 
