@@ -2,7 +2,7 @@
 ### System Architecture
 <img width="1856" height="576" alt="Gemini_Generated_Image_xrliccxrliccxrli" src="https://github.com/user-attachments/assets/aac88c0c-2aae-4c99-acd2-b5d27fe5ee1f" />
 
-This project follows a **three-tier Retrieval-Augmented Generation (RAG) architecture** featuring semantic search, CSV-first query routing, and domain-restricted AI fallback:
+This project follows a **three-tier Retrieval-Augmented Generation (RAG) architecture** featuring semantic search, CSV-first query routing, and domain-restricted AI fallback: (Correction: +1000 Q&A)
 
 1. **Frontend Layer (`app/`)**
    - **`index.html`:** Renders the chat interface, initial welcome message, and quick-prompt chips.
