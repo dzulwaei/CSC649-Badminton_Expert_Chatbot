@@ -116,7 +116,7 @@ The application follows a three-tier Retrieval-Augmented Generation (RAG) archit
    - Google Gemini receives the user question together with the top retrieved question-answer entries.
    - The prompt instructs Gemini to answer only from that context and to reject off-topic or unsupported questions.
 
-Additional architecture documentation is available in [docs/system-architecture.md](system-architecture.md).
+Additional architecture documentation is available in [docs/system-architecture.md](docs/system-architecture.md).
 
 ## Dataset Description
 
