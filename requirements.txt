@@ -1,4 +1,3 @@
-### CHECKED
 flask
 flask-cors
 google-genai
