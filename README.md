@@ -122,7 +122,7 @@ Additional architecture documentation is available in [system-architecture.md](s
 
 The active dataset used by [src/chatbot.py](src/chatbot.py) is [data/badminton_rule_dataset.csv](data/badminton_rule_dataset.csv). It contains:
 
-- 29 question-answer records
+- 1000+ question-answer records
 - The columns `Question` and `Answer`
 - Rules and basic guidance covering scoring, match and game structure, court dimensions, serving, breaks, nets, serves, faults, equipment, shots, and simple play instructions
 
