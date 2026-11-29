@@ -100,7 +100,7 @@ body {
     line-height: 1.45;
     /* Keeps long words and line breaks inside the bubble */
     overflow-wrap: anywhere;
-    white-space: pre-wrap;
+    white-space: pre-line; /* Changed from pre-wrap to ignore HTML indentation */
 }
 
 /* Chatbot bubble: left-aligned, neutral */
