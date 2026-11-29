@@ -1,5 +1,5 @@
-/* Global reset and default font configuration (note: usually '*' selector is used instead of '-') */
-- {
+/* Global reset and default font configuration */
+* {
     /* Includes padding and border in the element's total width and height */
     box-sizing: border-box;
     /* Removes default outer spacing */
@@ -78,4 +78,126 @@ body {
     }
 
 /* Scrollable message history area */
-.chat-messages
+.chat-messages {
+    /* Takes all remaining vertical space between header and prompts */
+    flex: 1;
+    /* Scrolls when the conversation is longer than the window */
+    overflow-y: auto;
+    padding: 16px;
+    background-color: #f8faf9;
+    /* Stacks message bubbles vertically with a gap */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Shared chat bubble styling */
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    /* Keeps long words and line breaks inside the bubble */
+    overflow-wrap: anywhere;
+    white-space: pre-line; /* Changed from pre-wrap to ignore HTML indentation */
+}
+
+/* Chatbot bubble: left-aligned, neutral */
+.bot-message {
+    align-self: flex-start;
+    background-color: #e8eeea;
+    color: #1e2923;
+    border-bottom-left-radius: 4px;
+}
+
+/* User bubble: right-aligned, green */
+.user-message {
+    align-self: flex-end;
+    background-color: #166534;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+/* Row of quick-select question buttons */
+.quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px 0;
+    background-color: #ffffff;
+}
+
+.prompt-chip {
+    padding: 6px 12px;
+    border: 1px solid #166534;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #166534;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+    .prompt-chip:hover {
+        background-color: #166534;
+        color: #ffffff;
+    }
+
+/* Input bar at the bottom */
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 16px;
+    background-color: #ffffff;
+}
+
+    /* Pill-shaped text field */
+    .chat-input-area input {
+        flex: 1;
+        padding: 10px 16px;
+        border: 1px solid #c5d3ca;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        outline: none;
+    }
+
+        .chat-input-area input:focus {
+            border-color: #166534;
+            box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.15);
+        }
+
+    .chat-input-area button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 999px;
+        background-color: #166534;
+        color: #ffffff;
+        font-size: 0.95rem;
+        cursor: pointer;
+    }
+
+        .chat-input-area button:hover:not(:disabled) {
+            background-color: #14532d;
+        }
+
+        .chat-input-area button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+/* Small screens: use more of the viewport */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+
+    .chat-container {
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+}

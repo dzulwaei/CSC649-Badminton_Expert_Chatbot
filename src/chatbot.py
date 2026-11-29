@@ -9,8 +9,12 @@ from google import genai
 from google.genai import types
 
 # Import the local retrieval and prompt-building helpers.
-from retrieval import load_dataset, build_index, find_matches
-from prompt import build_prompt, check_small_talk, FALLBACK_REPLY
+try:
+    from .retrieval import load_dataset, build_index, find_matches
+    from .prompt import build_prompt, check_small_talk, FALLBACK_REPLY
+except ImportError:
+    from retrieval import load_dataset, build_index, find_matches
+    from prompt import build_prompt, check_small_talk, FALLBACK_REPLY
 
 # Environment and configuration
 # Load values such as GEMINI_API_KEY and similarity settings from a .env file.
@@ -19,7 +23,7 @@ load_dotenv(override=True)  # Override any existing environment variables for te
 # Select the Gemini model and minimum similarity score from environment variables.
 MODEL = os.getenv("MODEL_NAME")
 FALLBACK_MODEL = os.getenv("FALLBACK_MODEL_NAME")
-THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.3))
+THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.1))
 
 # Resolve the dataset location relative to this chatbot source file.
 DATASET_PATH = (
@@ -48,57 +52,55 @@ def get_client():
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         raise ValueError(
-            "GEMINI_API_KEY is not set in the environment variables."
+            "GEMINI_API_KEY is not set. Copy .env.example to .env and add your key."
         )
     return genai.Client(api_key=key)
 
+
 def ask_model(model_name, prompt):
     """Send the prompt to one Gemini model and return its text."""
+    client = get_client()
     response = client.models.generate_content(
         model=model_name,
         contents=prompt,
         config=types.GenerateContentConfig(temperature=0.2),
     )
-    return response.text.strip()
-
-# Initialize the shared API client once when this module is imported.
-client = get_client()
+    text = (response.text or "").strip()   # response.text can be None if the reply was blocked
+    if not text:
+        raise ValueError("Gemini returned an empty response.")
+    return text
 
 
 def answer_question(user_question):
     """Return a grounded answer for a user's badminton question."""
-    # Retrieve the dataset entries most similar to the user's question.
-        # 1. Ignore empty input
+    # 1. Ignore empty input
     if not user_question or not user_question.strip():
         return "Please type a question."
 
-    # 2. Small talk 
+    # 2. Small talk is answered locally (no model call)
     quick = check_small_talk(user_question)
     if quick:
         return quick
 
-    # 3. retrieve, then ask the model
+    # 3. Retrieve the dataset entries most similar to the question
     matches = find_matches(user_question, df, model, matrix, min_similarity=THRESHOLD)
     if not matches:
         return FALLBACK_REPLY
 
-    try:
-        # Combine the system rules, retrieved context, and question into a prompt.
-        prompt = build_prompt(user_question, matches)
+    # 4. Combine the system rules, retrieved context, and question into a prompt
+    prompt = build_prompt(user_question, matches)
 
-        # Ask Gemini to generate a short answer using only the supplied context.
-        for model_name in (MODEL, FALLBACK_MODEL):
-            if not model_name:          # skip if the name is missing in .env
-                continue
+    # 5. Ask Gemini: try the primary model first, then the fallback model
+    for model_name in (MODEL, FALLBACK_MODEL):
+        if not model_name:      # skip if the name is missing in .env
+            continue
         try:
             return ask_model(model_name, prompt)
         except Exception as e:
-            print(f"Model '{model_name}' failed: {e}")()
-            
-    except Exception as e:
-        # Report API or response-processing failures and return a safe user message.
-        print(f"Error during API call: {e}")
-        return "Sorry, I encountered an error while trying to answer your question."
+            print(f"Model '{model_name}' failed: {e}")
+
+    # Every configured model failed (or none is configured)
+    return "Sorry, I encountered an error while trying to answer your question."
 
 
 # Optional command-line interface

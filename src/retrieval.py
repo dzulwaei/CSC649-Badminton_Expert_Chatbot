@@ -1,6 +1,6 @@
 # Imports
-# Path provides cross-platform file paths, pandas loads the CSV, and scikit-learn
-# converts questions into TF-IDF vectors and compares their similarity.
+# Path provides cross-platform file paths, pandas loads the CSV, sentence-transformers
+# turns questions into embedding vectors, and scikit-learn compares their similarity.
 from pathlib import Path
 
 import pandas as pd
@@ -23,7 +23,8 @@ model = SentenceTransformer(MODEL_NAME)
 def load_dataset(path=DEFAULT_PATH):
     """Load the badminton question-and-answer dataset from a CSV file."""
     # pandas reads the CSV into a table (DataFrame) with Question and Answer columns.
-    return pd.read_csv(path)
+    df = pd.read_csv(path, usecols=["Question", "Answer"])
+    return df.dropna().reset_index(drop=True)   # skip any blank rows
 
 
 def build_index(df):
@@ -35,7 +36,7 @@ def build_index(df):
 
 def find_matches(user_question, df, model, matrix, top_k=3, min_similarity=0.3):
     """Find the dataset entries whose questions are most similar to the user."""
-    # Convert the user's question using the same vocabulary used to build the index.
+    # Convert the user's question with the same embedding model used to build the index.
     query_vec = model.encode([user_question])
 
     # Calculate a cosine-similarity score between the query and every dataset question.
@@ -60,10 +61,10 @@ if __name__ == "__main__":
     csv_path = (
         Path(__file__).resolve().parent.parent
         / "data"
-        / "badminton_dataset.csv"
+        / "badminton_rule_dataset.csv"
     )
     df = load_dataset(csv_path)
-    vectorizer, matrix = build_index(df)
+    embedder, matrix = build_index(df)
 
     tests = [
         "How to play badminton with a partner?",
@@ -74,7 +75,7 @@ if __name__ == "__main__":
     for question in tests:
         print("\nUser:", question)
         for q, a, score in find_matches(
-            question, df, vectorizer, matrix, top_k=2
+            question, df, embedder, matrix, top_k=2
         ):
             print(f"  {score:.2f} | {a}")
 """

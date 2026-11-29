@@ -20,7 +20,11 @@ def chat():
     if not user_message:
         return jsonify({"reply": "Please enter a badminton question."}), 400
 
-    reply = answer_question(user_message)
+    try:
+        reply = answer_question(user_message)
+    except Exception as e:   # always answer with JSON so the frontend can show a message
+        print(f"Unhandled error in /chat: {e}")
+        return jsonify({"reply": "Sorry, something went wrong on the server."}), 500
     return jsonify({"reply": reply}), 200
 
 if __name__ == "__main__":

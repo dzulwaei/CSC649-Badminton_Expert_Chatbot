@@ -4,6 +4,8 @@ const chatMessages = document.getElementById("chatMessages");
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
 const promptChips = document.querySelectorAll(".prompt-chip");
+const sendButton = chatForm.querySelector("button[type='submit']");
+let isWaiting = false;   // prevents sending a second question while one is pending
 
 function appendMessage(text, sender) {
     const msgDiv = document.createElement("div");
@@ -15,6 +17,10 @@ function appendMessage(text, sender) {
 }
 
 async function sendQuestion(text) {
+    if (isWaiting) return;
+    isWaiting = true;
+    sendButton.disabled = true;
+
     // 1. Show the user's message
     appendMessage(text, "user");
 
@@ -24,6 +30,8 @@ async function sendQuestion(text) {
     if (!API_URL) {
         loadingBubble.textContent = "Backend URL is not configured yet.";
         chatMessages.scrollTop = chatMessages.scrollHeight;
+        isWaiting = false;
+        sendButton.disabled = false;
         return;
     }
 
@@ -37,11 +45,12 @@ async function sendQuestion(text) {
             body: JSON.stringify({ message: text })
         });
 
-        if (!response.ok) {
+        // The server sends a JSON {"reply": ...} even for 400/500, so read it first
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok && !data.reply) {
             throw new Error(`Server error: ${response.status}`);
         }
-
-        const data = await response.json();
 
         // 4. Replace "Thinking..." with the actual bot reply
         loadingBubble.textContent = data.reply || data.answer || "No response received from server.";
@@ -50,6 +59,8 @@ async function sendQuestion(text) {
         loadingBubble.textContent = "Sorry, I couldn't reach the backend server. Please make sure the server is running.";
     }
 
+    isWaiting = false;
+    sendButton.disabled = false;
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
